@@ -1,0 +1,23 @@
+{
+  "name": "mcp-flag-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Feature Flag and Incident Runbook Inspector: one mcp-handler v2 server mounted in Next.js, Hono and SvelteKit.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @demo/mcp-server",
+    "predev:nextjs": "npm run build --workspace @demo/mcp-server",
+    "predev:hono": "npm run build --workspace @demo/mcp-server",
+    "predev:sveltekit": "npm run build --workspace @demo/mcp-server",
+    "dev:nextjs": "npm run dev --workspace @demo/app-nextjs",
+    "dev:hono": "npm run dev --workspace @demo/app-hono",
+    "dev:sveltekit": "npm run dev --workspace @demo/app-sveltekit",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
